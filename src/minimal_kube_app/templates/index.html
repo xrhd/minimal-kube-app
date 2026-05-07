@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+  <div class="logo">
+ _____ _       _             _   _  __     _
+|     |_|___ _|_|_____ ___ _| | | |/ /_ _ | |_ ___
+| | | | |   | | |     | .'| | | |   /| | || . | -_|
+|_|_|_|_|_|_|_|_|_|_|_|__,|_| |_|\_\|___||___|___|
+  </div>
+  <p class="subtitle">a hands-on kubernetes learning stack</p>
+</div>
+
+<!-- Request Flow -->
+<div class="card">
+  <div class="card-title">Request Flow</div>
+  <div class="flow">
+    <span class="flow-node">Browser</span>
+    <span class="flow-arrow">-&gt;</span>
+    <span class="flow-node">NGINX :80</span>
+    <span class="flow-arrow">-&gt;</span>
+    <span class="flow-node">FastAPI :8000</span>
+    <span class="flow-arrow">-&gt;</span>
+    <span class="flow-node">Response</span>
+  </div>
+</div>
+
+<!-- Stack Components -->
+<div class="card">
+  <div class="card-title">Stack Components</div>
+  <div class="stack-grid">
+    {% for component in stack %}
+    <div class="stack-item">
+      <span class="stack-icon">{{ component.icon }}</span>
+      <div class="stack-info">
+        <div class="stack-name">{{ component.name }}</div>
+        <div class="stack-role">{{ component.role }}</div>
+      </div>
+      <div class="status-dot" title="{{ component.status }}"></div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Ping Test -->
+<div class="card">
+  <div class="card-title">Cluster Ping</div>
+  <p style="font-size: 0.75rem; color: var(--muted); margin-bottom: 1rem;">
+    Hit the button to ping the FastAPI pod through the NGINX reverse proxy.
+  </p>
+  <button
+    class="ping-btn"
+    hx-get="/api/ping"
+    hx-target="#ping-result"
+    hx-swap="innerHTML"
+  >
+    $ kubectl ping
+  </button>
+  <div id="ping-result" class="ping-result"></div>
+</div>
+
+<!-- Pod Info -->
+<div class="card">
+  <div class="card-title">Current Pod</div>
+  <div class="ping-response">
+    <span class="label">hostname:</span> <span class="value">{{ pod.hostname }}</span><br>
+    <span class="label">version:</span> <span class="value">{{ pod.version }}</span><br>
+    <span class="label">rendered:</span> <span class="value">{{ pod.timestamp }}</span>
+  </div>
+</div>
+
+<div class="footer">
+  minimal-kube-app v{{ pod.version }} &mdash; FastAPI + HTMX + NGINX + Minikube
+</div>
+{% endblock %}
